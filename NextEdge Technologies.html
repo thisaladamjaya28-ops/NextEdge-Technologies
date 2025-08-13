@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NextEdge Technologies — Innovate. Build. Scale.</title>
+  <meta name="description" content="NextEdge Technologies provides modern software development, cloud, cybersecurity, and IT consulting services. Innovate. Build. Scale." />
+  <meta name="theme-color" content="#0ea5e9" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: #0b1020;
+      --card: #11162a;
+      --muted: #92a3b7;
+      --text: #e8eef7;
+      --accent: #0ea5e9; /* cyan-500 */
+      --accent-2: #22d3ee; /* cyan-400 */
+      --ring: rgba(34, 211, 238, 0.5);
+      --success: #16a34a;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --shadow: 0 10px 30px rgba(2,8,23,0.45);
+      --radius: 18px;
+      --radius-sm: 12px;
+      --radius-lg: 28px;
+      --maxw: 1200px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0; font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(1200px 600px at 80% -10%, rgba(34,211,238,0.08), transparent),
+                  radial-gradient(900px 500px at 10% 10%, rgba(14,165,233,0.09), transparent),
+                  var(--bg);
+      color:var(--text);
+    }
+    a{color:inherit; text-decoration:none}
+    .container{max-width:var(--maxw); margin:0 auto; padding:0 20px}
+    .btn{display:inline-flex; align-items:center; gap:.6rem; background:linear-gradient(135deg,var(--accent),var(--accent-2));
+      color:#051422; padding:12px 18px; border-radius:9999px; font-weight:700; border:0; cursor:pointer; box-shadow: var(--shadow);
+      transition: transform .15s ease, box-shadow .2s ease;}
+    .btn:hover{transform: translateY(-2px)}
+    .btn.outline{background:transparent; color:var(--text); border:1px solid rgba(148,163,184,0.25)}
+
+    /* Header */
+    header{position:sticky; top:0; z-index:50; backdrop-filter: blur(10px); background:rgba(11,16,32,0.6); border-bottom:1px solid rgba(148,163,184,0.12)}
+    .nav{display:flex; align-items:center; justify-content:space-between; padding:14px 0}
+    .brand{display:flex; align-items:center; gap:.75rem}
+    .logo{width:38px; height:38px; border-radius:12px; background:linear-gradient(135deg,var(--accent),var(--accent-2)); display:grid; place-items:center; color:#051422; font-weight:900; box-shadow: var(--shadow)}
+    nav ul{list-style:none; display:flex; gap:1.2rem; padding:0; margin:0}
+    nav a{padding:8px 12px; border-radius:9999px; color:var(--muted)}
+    nav a:hover, nav a.active{color:var(--text); background:rgba(148,163,184,0.12)}
+    .nav-cta{display:flex; gap:.6rem}
+    .hamburger{display:none; background:transparent; border:0; color:var(--text); font-size:24px}
+
+    /* Hero */
+    .hero{padding:72px 0 40px}
+    .hero-inner{display:grid; grid-template-columns: 1.1fr .9fr; gap:34px; align-items:center}
+    .eyebrow{display:inline-flex; align-items:center; gap:.5rem; padding:6px 10px; border-radius:9999px; background:rgba(34,211,238,0.1); color:var(--accent-2); font-weight:700; border:1px solid rgba(34,211,238,0.3)}
+    h1{font-size: clamp(28px, 4vw, 54px); line-height:1.1; margin:16px 0}
+    .lead{color:var(--muted); font-size: clamp(15px, 2.2vw, 18px)}
+    .hero-cta{display:flex; gap:.8rem; margin-top:20px; flex-wrap:wrap}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02)); border:1px solid rgba(148,163,184,0.12); border-radius:var(--radius); box-shadow:var(--shadow)}
+    .hero .card{padding:18px}
+    .hero-grid{display:grid; grid-template-columns: repeat(2,1fr); gap:14px; margin-top:16px}
+    .stat{display:flex; align-items:center; gap:.8rem; padding:14px; border-radius:var(--radius-sm); background:#0e152c; border:1px solid rgba(148,163,184,0.08)}
+    .stat strong{font-size:20px}
+
+    /* Sections */
+    section{padding:70px 0}
+    .section-title{font-size: clamp(22px, 3vw, 36px); margin:0 0 10px}
+    .section-sub{color:var(--muted); margin:0 0 28px}
+
+    /* Services */
+    .grid{display:grid; gap:18px}
+    .grid-3{grid-template-columns: repeat(3, 1fr)}
+    .service{padding:18px}
+    .service h3{margin:10px 0 6px}
+    .service p{color:var(--muted); margin:0}
+
+    /* Pricing */
+    .pricing{display:grid; grid-template-columns: repeat(3, 1fr); gap:18px}
+    .price-card{padding:22px; position:relative}
+    .price{font-size:34px; margin:6px 0 0}
+    .price small{font-size:14px; color:var(--muted)}
+    .badge{position:absolute; top:14px; right:14px; font-size:12px; padding:6px 10px; border-radius:9999px; background:rgba(34,197,94,0.12); color:#34d399; border:1px solid rgba(34,197,94,0.25)}
+    .features{margin:12px 0 0; padding:0; list-style:none}
+    .features li{display:flex; gap:.6rem; align-items:flex-start; padding:8px 0; color:var(--muted)}
+
+    /* Table */
+    .table-wrap{overflow:auto; border-radius:var(--radius); border:1px solid rgba(148,163,184,0.12)}
+    table{width:100%; border-collapse:collapse; min-width:720px}
+    th, td{padding:14px 12px; text-align:left}
+    th{background:#0f1730; color:#c3d0e4}
+    tr:nth-child(even){background:#0c142b}
+    tr:nth-child(odd){background:#0b1226}
+
+    /* FAQ */
+    .faq{display:grid; grid-template-columns: 1fr 1fr; gap:16px}
+    .faq details{padding:16px; border-radius:var(--radius); border:1px solid rgba(148,163,184,0.12); background:#0c142b}
+    .faq summary{cursor:pointer; font-weight:700}
+    .faq p{color:var(--muted)}
+
+    /* Contact */
+    form{display:grid; gap:12px}
+    .input{width:100%; padding:12px 14px; border-radius:12px; background:#0c142b; border:1px solid rgba(148,163,184,0.18); color:var(--text)}
+    .input:focus{outline: 2px solid var(--ring); border-color: var(--accent-2)}
+    textarea.input{min-height:120px}
+    .form-row{display:grid; grid-template-columns: 1fr 1fr; gap:12px}
+    .note{color:var(--muted); font-size:13px}
+
+    /* Footer */
+    footer{padding:32px 0; border-top:1px solid rgba(148,163,184,0.12); color:#9db0c8}
+
+    /* Utilities */
+    .hidden{display:none}
+    .center{text-align:center}
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .hero-inner{grid-template-columns: 1fr}
+      .hero-visual{order:-1}
+      .pricing{grid-template-columns: 1fr}
+      .grid-3{grid-template-columns: 1fr}
+      .faq{grid-template-columns: 1fr}
+      nav ul{display:none}
+      .hamburger{display:block}
+      nav.open ul{display:flex; position:absolute; top:64px; left:0; right:0; flex-direction:column; gap:0; background:#0b1020; border-bottom:1px solid rgba(148,163,184,0.12)}
+      nav.open ul a{padding:14px 20px; border-radius:0}
+    }
+
+    @media (prefers-color-scheme: light){
+      body{background:#f6f8fb; color:#0f172a}
+      header{background:rgba(255,255,255,0.6)}
+      .card, .service, .faq details, .input{background:#ffffff}
+      .stat{background:#ffffff}
+      th{background:#eef2ff; color:#1e293b}
+      tr:nth-child(even){background:#ffffff}
+      tr:nth-child(odd){background:#f8fafc}
+      .section-sub, .lead, .features li, .note{color:#475569}
+      nav a{color:#334155}
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo">NE</div>
+        <strong>NextEdge Technologies</strong>
+      </div>
+      <nav id="site-nav">
+        <button aria-label="Toggle menu" class="hamburger" id="menuBtn">☰</button>
+        <ul>
+          <li><a href="#home" class="active">Home</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#compare">Compare</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="nav-cta">
+        <a class="btn outline" href="#contact">Get a Quote</a>
+        <a class="btn" href="#pricing">Start Now</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero container" id="home">
+    <div class="hero-inner">
+      <div>
+        <span class="eyebrow">Innovate • Build • Scale</span>
+        <h1>Modern software, cloud & security solutions for bold teams.</h1>
+        <p class="lead">We design and deploy resilient, scalable systems—from high‑performance web apps to secure cloud infrastructure. Trusted by startups and enterprises alike.</p>
+        <div class="hero-cta">
+          <a class="btn" href="#contact">Talk to an expert →</a>
+          <a class="btn outline" href="#services">See what we do</a>
+        </div>
+        <div class="hero-grid">
+          <div class="stat"><strong>99.9%</strong> uptime commitment</div>
+          <div class="stat"><strong>24/7</strong> priority support</div>
+          <div class="stat"><strong>1-click</strong> WordPress install</div>
+          <div class="stat"><strong>Unlimited</strong> email accounts</div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="card" aria-hidden="true">
+          <img src="https://images.unsplash.com/photo-1518779578993-ec3579fee39f?q=80&w=1200&auto=format&fit=crop" alt="Code editor on screen" style="width:100%; border-radius: var(--radius); aspect-ratio: 16/10; object-fit: cover;">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services">
+    <div class="container">
+      <h2 class="section-title">Services</h2>
+      <p class="section-sub">A full‑stack partner for your digital journey.</p>
+      <div class="grid grid-3">
+        <article class="card service">
+          <h3>Custom Web Development</h3>
+          <p>High‑quality SPAs, PWAs and APIs using modern stacks. Performance and accessibility built‑in.</p>
+        </article>
+        <article class="card service">
+          <h3>Cloud & DevOps</h3>
+          <p>Design, migrate and automate on AWS/Azure with IaC, CI/CD and observability best practices.</p>
+        </article>
+        <article class="card service">
+          <h3>Cybersecurity</h3>
+          <p>Security reviews, SSL/TLS, WAF, vulnerability scans and incident response readiness.</p>
+        </article>
+        <article class="card service">
+          <h3>UI/UX & Branding</h3>
+          <p>Research‑driven interfaces, design systems and brand assets that convert and delight.</p>
+        </article>
+        <article class="card service">
+          <h3>E‑commerce</h3>
+          <p>End‑to‑end storefronts with secure payments, products, inventory and analytics.</p>
+        </article>
+        <article class="card service">
+          <h3>Managed Hosting</h3>
+          <p>Fast, secure hosting with backups, monitoring and global CDN—so you can focus on growth.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing">
+    <div class="container">
+      <h2 class="section-title">Simple, transparent pricing</h2>
+      <p class="section-sub">Scale up or down any time. No hidden fees.</p>
+      <div class="pricing">
+        <div class="card price-card">
+          <span class="badge">Starter</span>
+          <h3>Launch</h3>
+          <p class="price">$3.99 <small>/mo</small></p>
+          <ul class="features">
+            <li>200 GB SSD storage</li>
+            <li>Unlimited bandwidth</li>
+            <li>Free SSL certificate</li>
+            <li>Up to 100 email accounts</li>
+            <li>1‑click WordPress install</li>
+          </ul>
+          <div style="margin-top:14px"><a class="btn" href="#contact">Choose Plan</a></div>
+        </div>
+        <div class="card price-card" style="outline:2px solid rgba(34,211,238,.25)">
+          <span class="badge" style="background:rgba(14,165,233,.15); color:#7dd3fc; border-color:rgba(125,211,252,.3)">Most Popular</span>
+          <h3>Scale</h3>
+          <p class="price">$4.95 <small>/mo</small></p>
+          <ul class="features">
+            <li>Unlimited storage & bandwidth</li>
+            <li>Free domain + SSL</li>
+            <li>Unlimited email accounts</li>
+            <li>99.9% uptime SLA</li>
+            <li>Priority support</li>
+          </ul>
+          <div style="margin-top:14px"><a class="btn" href="#contact">Choose Plan</a></div>
+        </div>
+        <div class="card price-card">
+          <span class="badge" style="background:rgba(34,197,94,0.12); color:#34d399;">Pro</span>
+          <h3>Business</h3>
+          <p class="price">$20.99 <small>/mo</small></p>
+          <ul class="features">
+            <li>60 GB NVMe SSD</li>
+            <li>Isolated resources</li>
+            <li>Advanced WAF & staging</li>
+            <li>Daily backups</li>
+            <li>White‑glove onboarding</li>
+          </ul>
+          <div style="margin-top:14px"><a class="btn" href="#contact">Choose Plan</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Comparison Table -->
+  <section id="compare">
+    <div class="container">
+      <h2 class="section-title">Hosting comparison</h2>
+      <p class="section-sub">A quick look at popular plans often chosen by our clients.</p>
+      <div class="table-wrap card">
+        <table aria-label="Hosting plan comparison">
+          <thead>
+            <tr>
+              <th>Provider</th>
+              <th>Plan</th>
+              <th>Storage</th>
+              <th>Bandwidth</th>
+              <th>SSL</th>
+              <th>Email</th>
+              <th>Price/mo</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Hostinger</td>
+              <td>Business Web Hosting</td>
+              <td>200 GB SSD</td>
+              <td>Unlimited</td>
+              <td>Included</td>
+              <td>100</td>
+              <td>$3.99</td>
+            </tr>
+            <tr>
+              <td>DreamHost</td>
+              <td>Shared Unlimited</td>
+              <td>Unlimited</td>
+              <td>Unlimited</td>
+              <td>Included</td>
+              <td>Unlimited</td>
+              <td>$4.95</td>
+            </tr>
+            <tr>
+              <td>GoDaddy</td>
+              <td>Business Hosting Launch</td>
+              <td>60 GB SSD</td>
+              <td>Unlimited</td>
+              <td>Included</td>
+              <td>1 year free</td>
+              <td>$20.99</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Numbers are placeholders; confirm latest pricing on provider websites.</p>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <div class="container">
+      <h2 class="section-title">About NextEdge</h2>
+      <p class="section-sub">We’re a Sri Lanka–based team building secure, scalable solutions for global clients.</p>
+      <div class="grid grid-3">
+        <div class="card service">
+          <h3>Mission</h3>
+          <p>Empower organizations with reliable technology and world‑class engineering practices.</p>
+        </div>
+        <div class="card service">
+          <h3>Values</h3>
+          <p>Security by design • Accessibility • Performance • Transparency • Continuous learning</p>
+        </div>
+        <div class="card service">
+          <h3>Stack</h3>
+          <p>TypeScript, .NET, Python, React, Node, PostgreSQL, MySQL, Docker, Kubernetes, AWS/Azure.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section>
+    <div class="container">
+      <h2 class="section-title">FAQ</h2>
+      <div class="faq">
+        <details>
+          <summary>Do you support WordPress?</summary>
+          <p>Yes. We provide one‑click installs, managed updates, security hardening, and performance tuning.</p>
+        </details>
+        <details>
+          <summary>Can I migrate from another host?</summary>
+          <p>Absolutely. We handle zero‑downtime migrations, DNS cutover and post‑launch monitoring.</p>
+        </details>
+        <details>
+          <summary>Is SSL included?</summary>
+          <p>Every plan includes free SSL via Let’s Encrypt. We also support custom certificates.</p>
+        </details>
+        <details>
+          <summary>Do you offer email hosting?</summary>
+          <p>Yes—create unlimited branded mailboxes and aliases with spam protection.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="container">
+      <h2 class="section-title">Let’s build something great</h2>
+      <p class="section-sub">Tell us about your project. We’ll get back to you within 24 hours.</p>
+      <form id="contactForm" novalidate class="card" style="padding:18px; max-width:820px; margin:auto">
+        <div class="form-row">
+          <div>
+            <label for="name">Name</label>
+            <input class="input" id="name" name="name" placeholder="Your name" required />
+          </div>
+          <div>
+            <label for="email">Email</label>
+            <input class="input" id="email" name="email" type="email" placeholder="you@company.com" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div>
+            <label for="phone">Phone</label>
+            <input class="input" id="phone" name="phone" type="tel" placeholder="(+94) 7X XXX XXXX" />
+          </div>
+          <div>
+            <label for="budget">Budget</label>
+            <select class="input" id="budget" name="budget">
+              <option value="">Select a range</option>
+              <option>Under $1,000</option>
+              <option>$1,000 – $5,000</option>
+              <option>$5,000 – $20,000</option>
+              <option>$20,000+</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label for="message">Project details</label>
+          <textarea class="input" id="message" name="message" placeholder="What are you building?" required></textarea>
+        </div>
+        <div>
+          <button class="btn" type="submit">Send message</button>
+          <span id="formNote" class="note" role="status" style="margin-left:10px"></span>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container" style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap">
+      <div>© <span id="year"></span> NextEdge Technologies. All rights reserved.</div>
+      <div class="note">Colombo, Sri Lanka • info@nextedgetechnologies.com</div>
+    </div>
+  </footer>
+
+  <button id="backToTop" class="btn" style="position:fixed; right:18px; bottom:18px; display:none">↑ Top</button>
+
+  <script>
+    // Mobile nav toggle
+    const nav = document.getElementById('site-nav');
+    document.getElementById('menuBtn').addEventListener('click', ()=>{
+      nav.classList.toggle('open');
+    });
+
+    // Active link highlighting on scroll
+    const links = [...document.querySelectorAll('nav a')];
+    const sections = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+    const setActive = () => {
+      const y = window.scrollY + 80;
+      let activeIndex = 0;
+      sections.forEach((sec, i)=>{ if (sec.offsetTop <= y) activeIndex = i; });
+      links.forEach((a, i)=> a.classList.toggle('active', i === activeIndex));
+    };
+    window.addEventListener('scroll', setActive);
+    window.addEventListener('load', setActive);
+
+    // Back to top button
+    const backBtn = document.getElementById('backToTop');
+    window.addEventListener('scroll', ()=>{
+      backBtn.style.display = window.scrollY > 400 ? 'inline-flex' : 'none';
+    });
+    backBtn.addEventListener('click', ()=> window.scrollTo({top:0, behavior:'smooth'}));
+
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Simple form validation (demo only)
+    const form = document.getElementById('contactForm');
+    const note = document.getElementById('formNote');
+    form.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(form).entries());
+      const required = ['name','email','message'];
+      const missing = required.filter(k => !String(data[k]||'').trim());
+      if(missing.length){
+        note.textContent = 'Please fill all required fields.';
+        note.style.color = 'var(--warn)';
+        return;
+      }
+      // Basic email format check
+      const okEmail = /.+@.+\..+/.test(data.email);
+      if(!okEmail){
+        note.textContent = 'Please enter a valid email.';
+        note.style.color = 'var(--warn)';
+        return;
+      }
+      // Demo: no backend here. Replace with your form endpoint.
+      note.textContent = 'Thanks! Your message has been queued.';
+      note.style.color = 'var(--success)';
+      form.reset();
+    });
+  </script>
+</body>
+</html>
